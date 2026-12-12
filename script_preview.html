@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swetha Travels - script.js Preview</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;margin:0;padding:24px;background:#f5f6f8;color:#222}
+main{max-width:850px;margin:auto;background:white;padding:22px;border-radius:14px;box-shadow:0 2px 14px #0001}
+h1{font-size:22px;margin-top:0}p{color:#555}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#151923;color:#e8edf5;padding:18px;border-radius:10px;font:14px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
+button{background:#1769d2;color:white;border:0;padding:12px 18px;border-radius:8px;font-size:15px;cursor:pointer}
+.note{font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>Swetha Travels — script.js</h1>
+<p>JavaScript code preview. Use the button to copy the code, or share this HTML file.</p>
+<button onclick="copyCode()">Copy JavaScript Code</button>
+<pre id="code">document.addEventListener("DOMContentLoaded", function () {
+
+  // Mobile Menu
+  const menuBtn = document.querySelector(".menu-btn");
+  const navMenu = document.querySelector(".nav-links");
+
+  if (menuBtn && navMenu) {
+    menuBtn.addEventListener("click", function () {
+      navMenu.classList.toggle("active");
+    });
+  }
+
+  // Smooth Scrolling
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      const target = document.querySelector(link.getAttribute("href"));
+
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+  });
+
+  // WhatsApp Booking Form
+  const bookingForm = document.querySelector("#bookingForm");
+
+  if (bookingForm) {
+    bookingForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.querySelector("#name")?.value.trim();
+      const phone = document.querySelector("#phone")?.value.trim();
+      const pickup = document.querySelector("#pickup")?.value.trim();
+      const destination = document.querySelector("#destination")?.value.trim();
+      const date = document.querySelector("#date")?.value;
+
+      if (!name || !phone || !pickup || !destination) {
+        alert("Please fill all required details.");
+        return;
+      }
+
+      const message =
+        "Hello Swetha Travels!%0A" +
+        "Name: " + encodeURIComponent(name) + "%0A" +
+        "Phone: " + encodeURIComponent(phone) + "%0A" +
+        "Pickup: " + encodeURIComponent(pickup) + "%0A" +
+        "Destination: " + encodeURIComponent(destination) + "%0A" +
+        "Date: " + encodeURIComponent(date || "Not selected");
+
+      const whatsappURL =
+        "https://wa.me/919344928325?text=" + message;
+
+      window.open(whatsappURL, "_blank");
+    });
+  }
+
+});</pre>
+<p class="note">Note: This preview displays the JavaScript source. It is not the live Swetha Travels website.</p>
+</main>
+<script>
+function copyCode(){const text=document.getElementById('code').textContent;navigator.clipboard.writeText(text).then(()=>alert('JavaScript code copied!')).catch(()=>alert('Select the code and copy it manually.'));}
+</script>
+</body>
+</html>
